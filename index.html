@@ -75,30 +75,6 @@
                         <i class="fab fa-tiktok" aria-hidden="true"></i>
                     </a>
 
-                    <!-- Audiomack -->
-                    <a
-                        href="https://audiomack.com/le-parolier-rimwandzao/album/nkangule-du-kart-ne?share-user-id=56287093"
-                        class="platform-btn"
-                        data-platform="audiomack"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Ouvrir la page Audiomack de CORPSBEILLE dans un nouvel onglet"
-                    >
-                        <img src="assets/icon_audiomack.PNG" alt="" class="platform-img" aria-hidden="true">
-                    </a>
-
-                    <!-- YouTube -->
-                    <a
-                        href="https://www.youtube.com/channel/UC_eHT3iz6KZ8uutwZ9a5TSQ"
-                        class="platform-btn"
-                        data-platform="youtube"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Ouvrir la chaîne YouTube de CORPSBEILLE dans un nouvel onglet"
-                    >
-                        <i class="fab fa-youtube" aria-hidden="true"></i>
-                    </a>
-
                     <!-- Snapchat -->
                     <a
                         href="https://snapchat.com/t/Qn2Aj79s"
@@ -109,6 +85,18 @@
                         aria-label="Ouvrir le profil Snapchat de CORPSBEILLE dans un nouvel onglet"
                     >
                         <i class="fab fa-snapchat-ghost" aria-hidden="true"></i>
+                    </a>
+
+                    <!-- Audiomack -->
+                    <a
+                        href="https://audiomack.com/le-parolier-rimwandzao/album/nkangule-du-kart-ne?share-user-id=56287093"
+                        class="platform-btn"
+                        data-platform="audiomack"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Ouvrir la page Audiomack de CORPSBEILLE dans un nouvel onglet"
+                    >
+                        <img src="assets/icon_audiomack.PNG" alt="" class="platform-img" aria-hidden="true">
                     </a>
 
                     <!-- DistroKid -->
@@ -122,16 +110,32 @@
                     >
                         <img src="assets/icon_distrokid.PNG" alt="" class="platform-img" aria-hidden="true">
                     </a>
+                     <!-- YouTube -->
+                    <a
+                        href="https://www.youtube.com/channel/UC_eHT3iz6KZ8uutwZ9a5TSQ"
+                        class="platform-btn"
+                        data-platform="youtube"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Ouvrir la chaîne YouTube de CORPSBEILLE dans un nouvel onglet"
+                    >
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                    </a>
                 </nav>
 
-                <!-- Small photo below social networks -->
-                <div class="photo-section" aria-label="Photo de CORPSBEILLE">
-                    <img
-                        src="assets/logo_hfd.jpg"
-                        alt="CORPSBEILLE"
-                        class="photo-image"
-                        loading="lazy"
+                <!-- Letter Button (between links and action buttons) -->
+                <div class="letter-btn-wrapper" aria-label="Voir la lettre">
+                    <button
+                        class="action-btn action-btn--letter"
+                        id="letterBtn"
+                        aria-label="Voir la lettre de CORPSBEILLE"
+                        type="button"
                     >
+                        <span class="action-icon" aria-hidden="true">
+                            <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                        </span>
+                        <span class="action-label">Voir la lettre</span>
+                    </button>
                 </div>
 
                 <!-- Action buttons -->
@@ -158,6 +162,42 @@
                         </span>
                         <span class="action-label">Copier le lien</span>
                     </button>
+                </div>
+
+                <!-- Letter Modal -->
+                <div class="modal-overlay" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+                    <div class="modal-container">
+                        <header class="modal-header">
+                            <h2 id="modalTitle" class="modal-title">La Lettre — CORPSBEILLE</h2>
+                            <button class="modal-close" id="modalClose" aria-label="Fermer la modale" type="button">
+                                <i class="fas fa-times" aria-hidden="true"></i>
+                            </button>
+                        </header>
+                        <div class="modal-body">
+                            <figure class="modal-image-wrapper">
+                                <img
+                                    src="assets/CORPSBEILLE-LETTRACKLIST.jpg"
+                                    alt="Tracklist de la lettre CORPSBEILLE"
+                                    class="modal-image"
+                                    id="modalImage"
+                                    loading="lazy"
+                                >
+                            </figure>
+                        </div>
+                        <footer class="modal-footer">
+                            <button
+                                class="action-btn action-btn--download"
+                                id="downloadBtn"
+                                aria-label="Télécharger la lettre"
+                                type="button"
+                            >
+                                <span class="action-icon" aria-hidden="true">
+                                    <i class="fas fa-download" aria-hidden="true"></i>
+                                </span>
+                                <span class="action-label">Télécharger</span>
+                            </button>
+                        </footer>
+                    </div>
                 </div>
 
                 <!-- Toast container for notifications -->

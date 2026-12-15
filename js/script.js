@@ -28,6 +28,11 @@
   const elements = {
     shareBtn: null,
     copyBtn: null,
+    letterBtn: null,
+    letterModal: null,
+    modalClose: null,
+    modalImage: null,
+    downloadBtn: null,
     toastContainer: null,
     platformBtns: null
   };
@@ -380,11 +385,10 @@
     },
 
     /**
-     * Handle mouse move for subtle parallax on avatar and photo
+     * Handle mouse move for subtle parallax on avatar
      */
     handleMouseMove(event) {
       const avatarWrapper = document.querySelector('.avatar-wrapper');
-      const photoWrapper = document.querySelector('.secondary-photo-wrapper');
 
       if (avatarWrapper) {
         const rect = avatarWrapper.getBoundingClientRect();
@@ -395,17 +399,6 @@
         const deltaY = (event.clientY - centerY) / 30;
 
         avatarWrapper.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
-      }
-
-      if (photoWrapper) {
-        const rect = photoWrapper.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        const deltaX = (event.clientX - centerX) / 50;
-        const deltaY = (event.clientY - centerY) / 50;
-
-        photoWrapper.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
       }
     }
   };
@@ -433,9 +426,124 @@
       });
 
       // Observe elements that should animate on scroll
-      document.querySelectorAll('.platform-btn, .action-btn, .secondary-photo-wrapper').forEach(el => {
+      document.querySelectorAll('.platform-btn, .action-btn').forEach(el => {
         observer.observe(el);
       });
+    }
+  };
+
+  // ==========================================================================
+  // Letter Modal Functionality
+  // ==========================================================================
+  const LetterModal = {
+    /**
+     * Open the letter modal
+     */
+    open() {
+      const modal = elements.letterModal;
+      if (!modal) return;
+
+      modal.hidden = false;
+      // Force reflow for animation
+      modal.offsetHeight;
+      document.body.style.overflow = 'hidden';
+
+      // Focus trap - focus close button
+      setTimeout(() => {
+        if (elements.modalClose) {
+          elements.modalClose.focus();
+        }
+      }, 100);
+    },
+
+    /**
+     * Close the letter modal
+     */
+    close() {
+      const modal = elements.letterModal;
+      if (!modal) return;
+
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    },
+
+    /**
+     * Toggle modal state
+     */
+    toggle() {
+      const modal = elements.letterModal;
+      if (!modal) return;
+
+      if (modal.hidden) {
+        this.open();
+      } else {
+        this.close();
+      }
+    },
+
+    /**
+     * Handle keydown for accessibility (Escape to close)
+     */
+    handleKeydown(event) {
+      if (event.key === 'Escape') {
+        this.close();
+      }
+
+      // Trap focus within modal
+      if (event.key === 'Tab') {
+        this.trapFocus(event);
+      }
+    },
+
+    /**
+     * Focus trap within modal
+     */
+    trapFocus(event) {
+      const modal = elements.letterModal;
+      if (!modal || modal.hidden) return;
+
+      const focusableElements = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    },
+
+    /**
+     * Download the letter image
+     */
+    async download() {
+      const imageUrl = 'assets/CORPSBEILLE-LETTRACKLIST.jpg';
+      const fileName = 'CORPSBEILLE-LETTRACKLIST.jpg';
+
+      try {
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
+
+        // Create download link
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        Toast.success('Lettre téléchargée avec succès !');
+      } catch (err) {
+        console.error('Download failed:', err);
+        Toast.error('Erreur lors du téléchargement. Réessayez plus tard.');
+      }
     }
   };
 
@@ -446,6 +554,11 @@
     // Cache DOM elements
     elements.shareBtn = $('#shareBtn');
     elements.copyBtn = $('#copyBtn');
+    elements.letterBtn = $('#letterBtn');
+    elements.letterModal = $('#letterModal');
+    elements.modalClose = $('#modalClose');
+    elements.modalImage = $('#modalImage');
+    elements.downloadBtn = $('#downloadBtn');
     elements.toastContainer = $('#toastContainer');
 
     // Initialize modules
@@ -460,6 +573,31 @@
 
     if (elements.copyBtn) {
       elements.copyBtn.addEventListener('click', CopyLink.copy);
+    }
+
+    // Letter Modal Events
+    if (elements.letterBtn) {
+      elements.letterBtn.addEventListener('click', () => LetterModal.open());
+    }
+
+    if (elements.modalClose) {
+      elements.modalClose.addEventListener('click', () => LetterModal.close());
+    }
+
+    if (elements.letterModal) {
+      // Close on overlay click (but not on container click)
+      elements.letterModal.addEventListener('click', (event) => {
+        if (event.target === elements.letterModal) {
+          LetterModal.close();
+        }
+      });
+
+      // Keyboard support
+      elements.letterModal.addEventListener('keydown', (event) => LetterModal.handleKeydown(event));
+    }
+
+    if (elements.downloadBtn) {
+      elements.downloadBtn.addEventListener('click', () => LetterModal.download());
     }
 
     // Handle visibility change for performance
