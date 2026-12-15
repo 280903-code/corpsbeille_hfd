@@ -32,7 +32,6 @@
     letterModal: null,
     modalClose: null,
     modalImage: null,
-    downloadBtn: null,
     toastContainer: null,
     platformBtns: null
   };
@@ -516,39 +515,6 @@
         event.preventDefault();
         firstElement.focus();
       }
-    },
-
-    /**
-     * Download the letter image
-     */
-    async download() {
-      const imageUrl = 'assets/CORPSBEILLE%20POCHETTE%20TRACK%20OFFICIEL.png';
-      const fileName = 'CORPSBEILLE-POCHETTE-TRACK-OFFICIEL.png';
-
-      try {
-        const response = await fetch(imageUrl);
-        const blob = await response.blob();
-
-        // Create download link
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
-
-        Toast.success('Lettre téléchargée avec succès !');
-
-        // Close modal after a short delay to let user see the toast
-        setTimeout(() => {
-          this.close();
-        }, 800);
-      } catch (err) {
-        console.error('Download failed:', err);
-        Toast.error('Erreur lors du téléchargement. Réessayez plus tard.');
-      }
     }
   };
 
@@ -563,7 +529,6 @@
     elements.letterModal = $('#letterModal');
     elements.modalClose = $('#modalClose');
     elements.modalImage = $('#modalImage');
-    elements.downloadBtn = $('#downloadBtn');
     elements.toastContainer = $('#toastContainer');
 
     // Initialize modules
@@ -599,10 +564,6 @@
 
       // Keyboard support
       elements.letterModal.addEventListener('keydown', (event) => LetterModal.handleKeydown(event));
-    }
-
-    if (elements.downloadBtn) {
-      elements.downloadBtn.addEventListener('click', () => LetterModal.download());
     }
 
     // Handle visibility change for performance
