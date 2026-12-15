@@ -364,8 +364,17 @@ body {
   width: var(--platform-icon-size);
   height: var(--platform-icon-size);
   transition: transform var(--transition-base);
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   object-fit: contain;
+}
+
+/* Centrage précis pour les icônes Font Awesome qui ont des bounding boxes inégaux */
+.platform-btn i.fab,
+.platform-btn i.fas {
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .platform-btn:hover i,

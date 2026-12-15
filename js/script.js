@@ -522,8 +522,8 @@
      * Download the letter image
      */
     async download() {
-      const imageUrl = 'assets/CORPSBEILLE-LETTRACKLIST.jpg';
-      const fileName = 'CORPSBEILLE-LETTRACKLIST.jpg';
+      const imageUrl = 'assets/CORPSBEILLE%20POCHETTE%20TRACK%20OFFICIEL.png';
+      const fileName = 'CORPSBEILLE-POCHETTE-TRACK-OFFICIEL.png';
 
       try {
         const response = await fetch(imageUrl);
@@ -540,6 +540,11 @@
         window.URL.revokeObjectURL(url);
 
         Toast.success('Lettre téléchargée avec succès !');
+
+        // Close modal after a short delay to let user see the toast
+        setTimeout(() => {
+          this.close();
+        }, 800);
       } catch (err) {
         console.error('Download failed:', err);
         Toast.error('Erreur lors du téléchargement. Réessayez plus tard.');
